@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>SmartLab parent enquiry assistant</title>
+<style>
+:root { color-scheme: light; --bg:#f3f1ec; --surface:#ffffff; --ink:#1b1f27; --muted:#5a6270; --line:#d9d6cf; --accent:#0b6b57; --accent-ink:#ffffff; --bot:#eef0f4; --bot-ink:#1b1f27; --warm:#b45309; --chip:#ffffff; --shadow:0 18px 50px rgba(20,25,40,.14); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg:#12151b; --surface:#1a1e26; --ink:#eef0f4; --muted:#a3abb8; --line:#2c323d; --accent:#5fd1b3; --accent-ink:#0b1020; --bot:#262b35; --bot-ink:#eef0f4; --warm:#f0b44a; --chip:#1f242d; --shadow:0 18px 50px rgba(0,0,0,.45); } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#12151b; --surface:#1a1e26; --ink:#eef0f4; --muted:#a3abb8; --line:#2c323d; --accent:#5fd1b3; --accent-ink:#0b1020; --bot:#262b35; --bot-ink:#eef0f4; --warm:#f0b44a; --chip:#1f242d; --shadow:0 18px 50px rgba(0,0,0,.45); }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: clamp(32px, 6vw, 96px); align-items: center; max-width: 1060px; margin: 0 auto; padding: 48px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px)); min-height: 100vh; }
+.intro { min-width: 0; max-width: 520px; }
+.for { margin: 0 0 14px; color: var(--accent); font-weight: 600; }
+h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.lede { margin: 0 0 28px; color: var(--muted); font-size: 1.08rem; max-width: 46ch; }
+.points { margin: 0 0 28px; padding: 0; list-style: none; display: grid; gap: 18px; }
+.points h2 { margin: 0 0 2px; font-size: 1rem; }
+.points p { margin: 0; color: var(--muted); max-width: 52ch; }
+.try { margin: 0 0 22px; padding: 12px 14px; border-left: 3px solid var(--warm); background: var(--surface); border-radius: 0 8px 8px 0; font-size: .95rem; }
+.foot { margin: 0; color: var(--muted); font-size: .85rem; max-width: 56ch; }
+.phone { width: 390px; max-width: 100%; height: min(760px, calc(100vh - 48px)); min-height: 560px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--accent); color: var(--accent-ink); }
+.avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent-ink) 18%, transparent); font-weight: 700; letter-spacing: .02em; }
+.bar-name { margin: 0; font-weight: 700; line-height: 1.2; }
+.bar-sub { margin: 0; font-size: .82rem; opacity: .85; }
+.log { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.msg { max-width: 86%; padding: 10px 13px; border-radius: 16px; white-space: pre-line; overflow-wrap: anywhere; }
+.msg.bot { align-self: flex-start; background: var(--bot); color: var(--bot-ink); border-bottom-left-radius: 5px; }
+.msg.me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 5px; }
+.msg a.act { display: block; margin-top: 10px; padding: 11px 14px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); text-align: center; font-weight: 600; text-decoration: none; white-space: normal; }
+.msg a.act:hover { filter: brightness(1.08); }
+.typing { align-self: flex-start; padding: 12px 14px; background: var(--bot); border-radius: 16px; border-bottom-left-radius: 5px; display: flex; gap: 4px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .5; animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 50% { opacity: 1; } }
+.chips { display: flex; gap: 8px; padding: 8px 14px 10px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: inherit; font-size: .92rem; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.composer { display: flex; gap: 8px; padding: 10px 14px 14px; }
+.composer input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.composer button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+@media (max-width: 860px) {
+  .page { display: flex; flex-direction: column; gap: 28px; padding: 0 0 36px; min-height: 0; align-items: stretch; }
+  .phone { order: -1; width: 100%; height: calc(100dvh - 8px); min-height: 520px; border: 0; border-radius: 0; box-shadow: none; }
+  .intro { padding: 0 max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .log { scroll-behavior: auto; } .typing i { animation: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="intro">
+    <p class="for">Preview made for SmartLab Education Centre</p>
+    <h1>Answer parents' questions the moment they ask</h1>
+    <p class="lede">A chat for your website and WhatsApp. Parents get fees, class times and branch details at once, and send you a complete trial class request.</p>
+    <ul class="points">
+      <li><h2>Answers the questions parents ask every day</h2><p>Subjects and levels, the four branches with their opening hours and how to find them, taken from your own website.</p></li>
+      <li><h2>Turns an enquiry into a complete message</h2><p>The parent picks the level, subject, branch and a time. The details arrive on your WhatsApp already filled in, so you do not have to ask again.</p></li>
+      <li><h2>Works at any hour</h2><p>Parents get an answer at 10pm. The team reads the finished enquiry the next morning.</p></li>
+    </ul>
+    <p class="try">Try it on the right. At the end of a trial class request, the button opens WhatsApp addressed to your own centre number, so you see exactly what your team would receive.</p>
+    <p class="foot">Built from the public information on smartlab.com.sg. Fees, times and addresses are copied from there, and anything the website does not say is passed to your team. Prepared for SmartLab Education Centre by Wei Ming, freelance web developer, Singapore.</p>
+  </section>
+  <main class="phone" aria-label="Parent enquiry chat">
+    <header class="bar">
+      <div class="avatar" aria-hidden="true">SL</div>
+      <div><p class="bar-name">SmartLab Education Centre</p><p class="bar-sub">Parent enquiry assistant</p></div>
+    </header>
+    <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <div class="chips" id="chips" aria-label="Suggested replies"></div>
+    <form class="composer" id="form" autocomplete="off">
+      <label for="input" hidden>Type your question</label>
+      <input id="input" type="text" placeholder="Type your question" enterkeyhint="send">
+      <button type="submit">Send</button>
+    </form>
+  </main>
+</div>
+<script type="application/json" id="cfg">{"slug":"smartlab","name":"SmartLab Education Centre","short":"SmartLab","initials":"SL","title":"Parent enquiry assistant","accent":"#0b6b57","accentDark":"#5fd1b3","warm":"#b45309","greeting":"Hello, welcome to SmartLab Education Centre. I can answer questions about our subjects, branches and opening hours, and help you request a trial class for your child.","levels":[["Primary 3","x"],["Primary 4","x"],["Primary 5","x"],["Primary 6","x"],["Secondary 1","x"],["Secondary 2","x"],["Secondary 3","x"],["Secondary 4","x"],["Secondary 5","x"],["Junior College 1","x"],["Junior College 2","x"]],"levelInfo":null,"subjects":["English","Maths","Science","Humanities"],"subjectNotes":"English: Primary, Secondary and JC General Paper\nMaths: Primary, Secondary (E. Maths and A. Maths) and JC\nScience: Primary and Lower Secondary Science, Upper Secondary Biology, Chemistry and Physics (Pure and Combined), JC Chemistry and Physics\nHumanities: Upper Secondary History and Social Studies","branches":[{"name":"Bishan","address":"Opposite Catholic High","phone":"6459 2351","wa":"6580207450","waShow":"+65 8020 7450","hours":"Tuesday to Friday 1pm to 9pm, Saturday and Sunday 10am to 6pm, closed on Mondays"},{"name":"Kovan / Hougang","address":"Beside Kovan MRT","phone":"6487 7327","wa":"6580207450","waShow":"+65 8020 7450","hours":"Tuesday to Thursday 1pm to 9pm, Saturday and Sunday 10am to 6pm, closed on Mondays and Fridays"},{"name":"Marine Parade","address":"Parkway Centre, Marine Parade MRT Exit 1","phone":"6440 3593","wa":"6580207450","waShow":"+65 8020 7450","hours":"Tuesday, Thursday and Friday 1pm to 9pm, Saturday and Sunday 10:30am to 6:30pm, closed on Mondays and Wednesdays"},{"name":"Woodlands","address":"Opposite Woodlands North Plaza","phone":"6363 2383","wa":"6580207450","waShow":"+65 8020 7450","hours":"Tuesday to Thursday 1pm to 9pm, Saturday and Sunday 10am to 6pm, closed on Mondays and Fridays"}],"feesText":"Fees depend on your child's level and subject. Tap below and the team will confirm the fee for your child's level on WhatsApp.","timesText":"Class days and times depend on the branch, level and subject. Our branches are open at these hours:","extra":"We also run hands-on science practical lab workshops in the school holidays (March, June and October each year) for SEC and A Level students.","humanText":"Of course. The team answers on WhatsApp:","humanNote":"For private school enquiries, WhatsApp +65 9112 8507.","source":"smartlab.com.sg","explainer":[["Answers the questions parents ask every day","Subjects and levels, the four branches with their opening hours and how to find them, taken from your own website."],["Turns an enquiry into a complete message","The parent picks the level, subject, branch and a time. The details arrive on your WhatsApp already filled in, so you do not have to ask again."],["Works at any hour","Parents get an answer at 10pm. The team reads the finished enquiry the next morning."]]}</script>
+<script>
+(function () {
+  var C = JSON.parse(document.getElementById('cfg').textContent);
+  var log = document.getElementById('log'), chipBar = document.getElementById('chips'), form = document.getElementById('form'), input = document.getElementById('input');
+  var LABEL = { p34: 'Primary 3 to 4', p5: 'Primary 5', p6: 'Primary 6', s1: 'Secondary 1', s2: 'Secondary 2', s3: 'Secondary 3', s4: 'Secondary 4' };
+  var state = { step: null, data: {}, pending: null };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9. ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function scroll() { log.scrollTop = log.scrollHeight; }
+  function add(who, text, action) {
+    var d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text;
+    if (action) { var a = document.createElement('a'); a.className = 'act'; a.href = action.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = action.label; d.appendChild(a); }
+    log.appendChild(d); scroll();
+  }
+  function chips(list, main) {
+    chipBar.textContent = '';
+    list.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (main && c === main ? ' main' : ''); b.textContent = c; b.addEventListener('click', function () { handle(c); }); chipBar.appendChild(b); });
+    chipBar.scrollLeft = 0;
+  }
+  function home() { chips(['Request a trial class', 'Fees', 'Class times', 'Branches', 'Subjects', 'Talk to the team'], 'Request a trial class'); }
+  function say(parts, then) {
+    var t = document.createElement('div'); t.className = 'typing'; for (var k = 0; k < 3; k++) t.appendChild(document.createElement('i')); log.appendChild(t); scroll();
+    setTimeout(function () { t.remove(); parts.forEach(function (p) { if (typeof p === 'string') add('bot', p); else add('bot', p.text, p.action); }); if (then) then(); scroll(); }, reduce ? 0 : 520);
+  }
+  function wa(num, text) { return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text); }
+  function parseLevel(t) {
+    var m, n = norm(t);
+    if ((m = n.match(/\b(?:primary|pri|p)\s?([3-6])\b/))) return 'Primary ' + m[1];
+    if ((m = n.match(/\b(?:secondary|sec|s)\s?([1-5])\b/))) return 'Secondary ' + m[1];
+    if ((m = n.match(/\b(?:junior college|jc)\s?([12])\b/))) return 'Junior College ' + m[1];
+    return null;
+  }
+  function levelKey(label) { for (var i = 0; i < C.levels.length; i++) if (C.levels[i][0] === label) return C.levels[i][1]; return null; }
+  function levelNames() { return C.levels.map(function (l) { return l[0]; }); }
+  function pick(t, options) { var n = norm(t); for (var i = 0; i < options.length; i++) if (norm(options[i]) === n) return options[i]; for (var j = 0; j < options.length; j++) if (n && norm(options[j]).indexOf(n) !== -1 && n.length > 2) return options[j]; return null; }
+  function humanAction(label) {
+    if (C.branches.length === 2 && C.branches[0].wa !== C.branches[1].wa) return null;
+    return { label: label, href: wa(C.branches[0].wa, 'Hi ' + C.short + ', I have a question.') };
+  }
+
+  function feesAll() {
+    if (!C.levelInfo) return [{ text: C.feesText, action: { label: 'Ask about fees on WhatsApp', href: wa(C.branches[0].wa, 'Hi ' + C.short + ', could you tell me the fees for my child\'s level?') } }];
+    var seen = {}, lines = [C.feesIntro];
+    Object.keys(C.levelInfo).forEach(function (k) { if (!seen[k]) { seen[k] = 1; lines.push('• ' + LABEL[k] + ': ' + C.levelInfo[k].fee); } });
+    lines.push('', C.feesOutro);
+    return [lines.join('\n')];
+  }
+  function levelDetail(label, topic) {
+    var k = levelKey(label), info = C.levelInfo && C.levelInfo[k];
+    if (!info) return null;
+    var out = [label + ' at ' + C.short + (topic === 'fees' ? ': ' + info.fee + '.' : ':')];
+    if (topic !== 'fees') out.push('');
+    info.lessons.forEach(function (l) { out.push('• ' + l[0] + ': ' + l[1]); });
+    out.push('', info.note, 'Fee: ' + info.fee + '.');
+    return [out.join('\n')];
+  }
+  function timesAll() {
+    if (C.levelInfo) return ['Tell me your child\'s level and I will show that level\'s weekly timetable.'];
+    var out = [C.timesText, ''];
+    C.branches.forEach(function (b) { out.push('• ' + b.name + ': ' + b.hours); });
+    out.push('', 'Tell me your child\'s level and subject and the team will confirm the class day and time.');
+    if (C.extra) out.push('', C.extra);
+    return [{ text: out.join('\n'), action: { label: 'Ask about class times on WhatsApp', href: wa(C.branches[0].wa, 'Hi ' + C.short + ', could you tell me the class times for my child\'s level?') } }];
+  }
+  function branchesAll() {
+    var out = [];
+    C.branches.forEach(function (b) {
+      var l = [b.name + ' branch', b.address, 'Call ' + b.phone + (C.levelInfo ? ', WhatsApp ' + b.waShow : '')];
+      if (b.hours) l.push(b.hours);
+      if (b.near) l.push('Nearest station: ' + b.near);
+      out.push(l.join('\n'));
+    });
+    if (!C.levelInfo) out.push('All branches answer enquiries on WhatsApp ' + C.branches[0].waShow + '.');
+    return out;
+  }
+  function subjectsAll() {
+    if (C.subjectNotes) return ['We teach:\n\n' + C.subjectNotes, 'Which level is your child in?'];
+    return ['Primary 3 to Secondary 2: English, Maths and Science.\nSecondary 3 and 4: English, E. Maths, A. Maths and Chemistry.', 'Which level is your child in?'];
+  }
+  function humanReply() {
+    var parts = [C.humanText], acts = [];
+    if (C.levelInfo) C.branches.forEach(function (b) { parts.push({ text: b.name + ': ' + b.waShow, action: { label: 'WhatsApp ' + b.name, href: wa(b.wa, 'Hi ' + C.short + ', I have a question.') } }); });
+    else { parts.push({ text: C.branches[0].waShow + (C.humanNote ? '\n' + C.humanNote : ''), action: { label: 'WhatsApp the team', href: wa(C.branches[0].wa, 'Hi ' + C.short + ', I have a question.') } }); }
+    return parts;
+  }
+
+  function startTrial() {
+    state.step = 'name'; state.data = {}; state.pending = null;
+    say(['Happy to help you request a trial class. May I have your name?'], function () { chips(['Start over']); });
+  }
+  function ask(step) {
+    state.step = step; var d = state.data;
+    if (step === 'level') { say(['Which level is your child in?'], function () { chips(levelNames().concat(['Start over'])); }); }
+    else if (step === 'subject') {
+      var info = C.levelInfo && C.levelInfo[levelKey(d.level)];
+      state.opts = info ? info.lessons.map(function (l) { return l[0]; }) : C.subjects;
+      say(['Which subject would you like to try?'], function () { chips(state.opts.concat(['Start over'])); });
+    } else if (step === 'branch') {
+      state.opts = C.branches.map(function (b) { return b.name; });
+      say(['Which branch is closer to you?'], function () { chips(state.opts.concat(['Start over'])); });
+    } else if (step === 'when') {
+      var info2 = C.levelInfo && C.levelInfo[levelKey(d.level)], opts = [];
+      if (info2) info2.lessons.forEach(function (l) { if (l[0] === d.subject) opts = l[1].split(' or '); });
+      else opts = ['Weekday afternoon or evening', 'Saturday', 'Sunday'];
+      state.opts = opts.concat(['Not sure yet']);
+      say([info2 ? d.subject + ' for ' + d.level + ' runs at this time. Which slot suits you?' : 'When would suit you best?'], function () { chips(state.opts.concat(['Start over'])); });
+    }
+  }
+  function finish() {
+    var d = state.data, b = C.branches.filter(function (x) { return x.name === d.branch; })[0] || C.branches[0];
+    var lines = ['Hi ' + C.short + ', I would like to request a trial class.', 'Parent: ' + d.name, 'Child\'s level: ' + d.level, 'Subject: ' + d.subject, 'Branch: ' + b.name, 'Preferred time: ' + d.when];
+    state.step = null;
+    say(['Thank you, ' + d.name + '. Here is your request:\n\nLevel: ' + d.level + '\nSubject: ' + d.subject + '\nBranch: ' + b.name + '\nTime: ' + d.when,
+      { text: 'Tap the button to send it to the ' + b.name + ' team on WhatsApp. They will confirm the slot with you.', action: { label: 'Send on WhatsApp to ' + b.name, href: wa(b.wa, lines.join('\n')) } }], home);
+  }
+
+  function handle(raw) {
+    var text = String(raw).trim(); if (!text) return;
+    add('me', text); input.value = '';
+    var n = norm(text);
+    if (n === 'start over' || n === 'cancel') { state.step = null; say(['No problem. What would you like to know?'], home); return; }
+    if (state.step === 'name') { state.data.name = text.replace(/^(i am|i'm|my name is|this is)\s+/i, '').slice(0, 40); ask('level'); return; }
+    if (state.step === 'level') { var lv = pick(text, levelNames()) || parseLevel(text); lv = lv && levelNames().indexOf(lv) !== -1 ? lv : null; if (lv) { state.data.level = lv; ask('subject'); } else say(['Please choose your child\'s level from the options below.']); return; }
+    if (state.step === 'subject') { var s = pick(text, state.opts); if (s) { state.data.subject = s; ask('branch'); } else say(['Please choose a subject from the options below.']); return; }
+    if (state.step === 'branch') { var br = pick(text, state.opts); if (br) { state.data.branch = br; ask('when'); } else say(['Please choose a branch from the options below.']); return; }
+    if (state.step === 'when') { var w = pick(text, state.opts); if (w) { state.data.when = w; finish(); } else say(['Please choose a time from the options below.']); return; }
+
+    var lvl = parseLevel(text);
+    if (lvl && levelNames().indexOf(lvl) !== -1 && C.levelInfo) { var det = levelDetail(lvl, state.pending === 'fees' ? 'fees' : 'times'); if (det) { state.pending = null; say(det, home); return; } }
+    if (lvl && !C.levelInfo) { say(['Thank you. For ' + lvl + ' the team confirms the class day and time. Would you like to request a trial class?'], function () { chips(['Request a trial class', 'Branches', 'Talk to the team']); }); return; }
+    if (/trial|try out|book|register|enrol|sign up|join|reserve/.test(n)) { startTrial(); return; }
+    if (/fee|price|pricing|cost|how much|charge|rate/.test(n)) { state.pending = 'fees'; say(feesAll(), function () { chips(C.levelInfo ? levelNames().concat(['Request a trial class']) : ['Request a trial class', 'Branches', 'Talk to the team']); }); return; }
+    if (/time|timing|schedule|when|lesson|class|hour|open|day/.test(n)) { state.pending = 'times'; say(timesAll(), function () { chips(C.levelInfo ? levelNames().concat(['Request a trial class']) : ['Request a trial class', 'Branches', 'Talk to the team']); }); return; }
+    if (/branch|where|locat|address|near|mrt|lrt|direction|how to get|map/.test(n)) { say(branchesAll(), home); return; }
+    if (/subject|math|science|english|chem|physics|bio|humanit|history|level|primary|secondary|psle|syllabus|programme/.test(n)) { say(subjectsAll(), function () { chips(levelNames().concat(['Request a trial class'])); }); return; }
+    if (/human|team|staff|person|call|whatsapp|talk|speak|teacher|admin|contact|number|phone/.test(n)) { say(humanReply(), home); return; }
+    if (/^(hi|hello|hey|good (morning|afternoon|evening))\b/.test(n)) { say(['Hello! What would you like to know?'], home); return; }
+    if (/thank/.test(n)) { say(['You are welcome. Let me know if there is anything else.'], home); return; }
+    say(['I do not have an answer to that yet. The team can help you directly on WhatsApp.', { text: C.branches[0].waShow, action: { label: 'WhatsApp the team', href: wa(C.branches[0].wa, 'Hi ' + C.short + ', I have a question: ' + text) } }], home);
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); handle(input.value); });
+  add('bot', C.greeting); home();
+})();
+</script>
+</body>
+</html>
