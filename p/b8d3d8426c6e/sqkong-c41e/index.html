@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>S Q Kong & Co | Style preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F3F0;
+  --card:#FBFBF9;
+  --ink:#101B33;
+  --navy:#1B2B4D;
+  --muted:#46526B;
+  --rule:#C5CBD5;
+  --seal:#9A2A2C;
+  --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+
+/* preview notice */
+.notice{background:var(--ink);color:#E8EBF1;font-size:.8125rem;line-height:1.4;padding-block:.6rem}
+.notice .wrap{display:flex;gap:.5rem 1rem;flex-wrap:wrap;justify-content:space-between}
+
+/* header */
+header.site{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;letter-spacing:.01em;text-decoration:none;color:var(--ink);line-height:1.15}
+.brand small{display:block;font-family:var(--sans);font-weight:500;font-size:.72rem;letter-spacing:.04em;color:var(--muted);margin-top:.15rem}
+nav.main{display:none}
+nav.main a{text-decoration:none;font-size:.95rem;margin-left:1.6rem;padding-block:.5rem;display:inline-block}
+nav.main a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.6rem 1.25rem;background:var(--navy);color:#fff;border:0;border-radius:2px;font:600 .95rem/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2F6FDE;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+@media (min-width:860px){nav.main{display:block}}
+
+/* hero */
+.hero{padding-block:clamp(2.5rem,7vw,5.5rem)}
+.hero .wrap{display:grid;gap:2.5rem;align-items:center}
+@media (min-width:860px){.hero .wrap{grid-template-columns:1.35fr .65fr}}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 1.25rem;text-wrap:balance;max-width:20ch}
+.hero p.lead{font-size:1.125rem;max-width:56ch;color:var(--muted);margin:0 0 1.75rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.seal{justify-self:center;width:min(280px,72vw);color:var(--seal);transform:rotate(-7deg)}
+.seal text{font-family:var(--sans);font-weight:600;letter-spacing:.2em;fill:currentColor}
+.seal .est{font-family:var(--serif);font-weight:700;letter-spacing:0}
+
+/* sections */
+section{padding-block:clamp(2.5rem,6vw,4.5rem)}
+section.alt{background:var(--card);border-block:1px solid var(--rule)}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.2;margin:0 0 1rem;text-wrap:balance}
+.eyebrow{font-size:.8125rem;font-weight:600;color:var(--seal);margin:0 0 .6rem;letter-spacing:.02em}
+.prose{max-width:62ch}
+.prose p{margin:0 0 1rem}
+.two{display:grid;gap:2rem}
+@media (min-width:860px){.two{grid-template-columns:.8fr 1.2fr;gap:3.5rem}}
+
+/* practice list */
+.areas{list-style:none;margin:2rem 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.areas li{border-bottom:1px solid var(--rule)}
+.areas a{display:grid;gap:.25rem 2rem;padding:1.1rem .25rem;text-decoration:none;min-height:44px}
+.areas a:hover{background:var(--card)}
+.areas h3{margin:0;font-family:var(--serif);font-size:1.15rem;font-weight:700}
+.areas p{margin:0;color:var(--muted);font-size:.95rem;max-width:60ch}
+@media (min-width:760px){.areas a{grid-template-columns:minmax(0,17rem) minmax(0,1fr);align-items:baseline}}
+
+/* documents abroad */
+.docs{display:grid;gap:1.25rem;margin-top:1.75rem}
+@media (min-width:760px){.docs{grid-template-columns:1fr 1fr}}
+.doc{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--seal);padding:1.4rem 1.4rem 1.5rem}
+.doc h3{font-family:var(--serif);font-size:1.25rem;margin:0 0 .5rem}
+.doc p{margin:0;color:var(--muted)}
+
+/* facts */
+.facts{display:grid;gap:1.5rem;margin:0;padding:0;list-style:none}
+@media (min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
+.facts strong{display:block;font-family:var(--serif);font-size:2.4rem;line-height:1.1;font-weight:700}
+.facts span{color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact{display:grid;gap:2.5rem}
+@media (min-width:860px){.contact{grid-template-columns:.85fr 1.15fr;gap:4rem}}
+dl.details{margin:1.5rem 0 0}
+dl.details dt{font-size:.8125rem;font-weight:600;color:var(--muted);margin-top:1rem}
+dl.details dd{margin:.1rem 0 0;font-size:1.05rem}
+dl.details a{text-underline-offset:3px}
+form{background:var(--card);border:1px solid var(--rule);padding:clamp(1.25rem,3vw,2rem)}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 .3rem}
+.field{margin-bottom:1.1rem}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #8A94A6;border-radius:2px;padding:.65rem .75rem;min-height:44px}
+textarea{min-height:7.5rem;resize:vertical}
+.row{display:grid;gap:0 1rem}
+@media (min-width:600px){.row{grid-template-columns:1fr 1fr}}
+.hint{font-size:.85rem;color:var(--muted);margin:.9rem 0 0}
+#sent{display:none;margin-top:1rem;padding:.8rem 1rem;background:#E7EFE6;border-left:4px solid #2E6B3A;font-size:.95rem}
+#sent.show{display:block}
+
+footer.site{background:var(--ink);color:#C9D0DD;padding-block:2rem;font-size:.9rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between}
+footer.site a{color:#fff}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header.site{position:static}}
+</style>
+</head>
+<body>
+
+<div class="notice">
+  <div class="wrap">
+    <span><strong>Private style preview.</strong> Not a live website. All wording is taken from the firm's current website; please check it before anything is published.</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">S Q Kong &amp; Co<small>Singapore law firm, One Raffles Quay</small></a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#notary">Notary and legalisation</a>
+      <a href="#firm">The firm</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Appointment</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Trust and confidence are the cornerstones of the solicitor and client relationship.</h1>
+      <p class="lead">A boutique Singapore law firm founded in 2000, serving private and corporate clients with a disciplined approach and personalised service.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Request an appointment</a>
+        <a class="btn ghost" href="tel:+6562223788">Call (+65) 6222 3788</a>
+      </div>
+    </div>
+    <svg class="seal" viewBox="0 0 300 300" role="img" aria-label="Seal of S Q Kong and Co, established 2000">
+      <defs><path id="ring" d="M150,150 m-108,0 a108,108 0 1,1 216,0 a108,108 0 1,1 -216,0"/></defs>
+      <circle cx="150" cy="150" r="140" fill="none" stroke="currentColor" stroke-width="4"/>
+      <circle cx="150" cy="150" r="131" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="150" cy="150" r="82" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text font-size="17"><textPath href="#ring" startOffset="0">S Q KONG &amp; CO  ·  ONE RAFFLES QUAY  ·  SINGAPORE  ·</textPath></text>
+      <text class="est" x="150" y="143" font-size="15" text-anchor="middle">Established</text>
+      <text class="est" x="150" y="186" font-size="46" text-anchor="middle">2000</text>
+    </svg>
+  </div>
+</div>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Fields of expertise</p>
+    <h2>We advise on areas which we do best</h2>
+    <p class="prose">Our multidisciplinary approach and practices ensure that we are always ready and able to provide the right expertise and skills to solve our clients' issues.</p>
+    <ul class="areas">
+      <li><a href="#contact"><h3>Real Estate &amp; Property Law</h3><p>Representing domestic and international clients: individuals, businesses and corporations.</p></a></li>
+      <li><a href="#contact"><h3>Commercial &amp; Corporate Law</h3><p>A comprehensive range of commercial and corporate legal services.</p></a></li>
+      <li><a href="#contact"><h3>Litigation &amp; Dispute Resolution</h3><p>Advice to clients in civil and commercial matters.</p></a></li>
+      <li><a href="#contact"><h3>Family Law</h3><p>Nullity, divorce, separation, maintenance, care and personal protection orders.</p></a></li>
+      <li><a href="#contact"><h3>Estate &amp; Trusts Practice</h3><p>A wide range of services to meet the need for personal financial planning.</p></a></li>
+      <li><a href="#contact"><h3>Intellectual Property Law</h3><p>Legal services for registration, protection and prosecution.</p></a></li>
+      <li><a href="#contact"><h3>Employment Law</h3><p>Transactional, advisory and contentious employment matters.</p></a></li>
+      <li><a href="#notary"><h3>Notary Public</h3><p>Witnessing and attesting Powers of Attorney, Affidavits and Statutory Declarations.</p></a></li>
+      <li><a href="#notary"><h3>Legalisation</h3><p>Arranging notarised documents for legalisation (&ldquo;apostille&rdquo;).</p></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="notary">
+  <div class="wrap">
+    <p class="eyebrow">Documents for use overseas</p>
+    <h2>Notary public and legalisation</h2>
+    <p class="prose">Two of the firm's services that clients often need together. Bring your document and tell us the country where it will be used.</p>
+    <div class="docs">
+      <div class="doc">
+        <h3>Notary public</h3>
+        <p>Witnessing and attesting your Power of Attorney, Affidavits, Statutory Declarations and documents to be used elsewhere.</p>
+      </div>
+      <div class="doc">
+        <h3>Legalisation</h3>
+        <p>Simplifying the legalisation process by arranging notarised documents for legalisation (&ldquo;apostille&rdquo;).</p>
+      </div>
+    </div>
+    <p style="margin-top:1.75rem"><a class="btn" href="#contact">Ask about a document</a></p>
+  </div>
+</section>
+
+<section id="firm" class="alt">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <p class="eyebrow">Our firm</p>
+        <h2>Founded in the year 2000</h2>
+      </div>
+      <div class="prose">
+        <p>S Q Kong &amp; Co started as a boutique Singapore law firm serving discerning private and corporate clients with specific personal and company needs.</p>
+        <p>We are trusted advisors to several of our clients, who value our dedicated service and our resourcefulness in bringing them in-depth insight and legal solutions to their ever-changing needs.</p>
+        <p>We take time to understand our clients' legal problems, focus on their unique requirements and provide personalised service, creating and delivering innovative and practical solutions to help them achieve their objectives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="asia">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <p class="eyebrow">Asian focus</p>
+        <h2>Asia is a strategic focus for our firm</h2>
+      </div>
+      <div class="prose">
+        <p>With our regional network of associates in Malaysia, Indonesia, Korea, Japan, the People's Republic of China and other countries in Asia, and our combined resources, knowledge and experience, we are committed to fostering relations with our clients and providing seamless, integrated and practical legal solutions in cross-border transactions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>We are here for you, 9 hours a day, 5 days a week</h2>
+      <dl class="details">
+        <dt>Phone</dt><dd><a href="tel:+6562223788">(+65) 6222 3788</a></dd>
+        <dt>Hours</dt><dd>Monday to Friday, 9am to 6pm</dd>
+        <dt>Email</dt><dd><a href="mailto:mail@sqkonglaw.com.sg">mail@sqkonglaw.com.sg</a></dd>
+        <dt>Address</dt><dd>One Raffles Quay<br>Level 49 North Tower<br>Singapore 048583</dd>
+      </dl>
+    </div>
+    <form id="enq" novalidate>
+      <h3 style="font-family:var(--serif);font-size:1.3rem;margin:0 0 1.1rem">Request an appointment</h3>
+      <div class="row">
+        <div class="field"><label for="n">Your name</label><input id="n" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="m">What is it about?</label>
+        <select id="m" name="matter">
+          <option>Real estate and property</option><option>Commercial and corporate</option><option>Litigation and disputes</option><option>Family</option><option>Estate and trusts</option><option>Intellectual property</option><option>Employment</option><option>Notary public</option><option>Legalisation</option><option>Something else</option>
+        </select></div>
+      <div class="field"><label for="t">Message</label><textarea id="t" name="message"></textarea></div>
+      <button class="btn" type="submit">Send request</button>
+      <p class="hint">Your details are used only to reply to your enquiry.</p>
+      <div id="sent" role="status">Preview only: this form does not send anything yet. On the live site it would email mail@sqkonglaw.com.sg.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; S Q Kong &amp; Co. One Raffles Quay, Level 49 North Tower, Singapore 048583.</span>
+    <span>Private style preview, not for publication.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('enq').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  document.getElementById('sent').classList.add('show');
+});
+</script>
+</body>
+</html>
