@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Coralbay Orthopaedic Congress 2027 (sample design)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #14204a;
+    --navy-2: #1f2f66;
+    --sea: #1d8a99;
+    --sea-wash: #dff1f3;
+    --sun: #ffc93c;
+    --blush: #f6d6dc;
+    --ink: #14204a;
+    --soft: #4b5578;
+    --paper: #ffffff;
+    --line: #dde1ec;
+    --display: "Bricolage Grotesque", "Arial Black", sans-serif;
+    --sans: "Figtree", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.55; }
+  a { color: var(--navy-2); }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.25rem; }
+  .sample-note { background: var(--sun); color: var(--navy); font-size: .82rem; font-weight: 600; text-align: center; padding: .4rem 1rem; }
+
+  header.site { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; }
+  header.site .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.75rem; }
+  .brand { color: #fff; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: .55rem; }
+  nav.main { margin-left: auto; display: flex; gap: .15rem; flex-wrap: wrap; }
+  nav.main a { color: #e3e8f7; text-decoration: none; font-weight: 500; font-size: .93rem; padding: .45rem .65rem; border-radius: 2rem; }
+  nav.main a:hover { background: var(--navy-2); color: #fff; }
+  nav.main a.cta { background: var(--sun); color: var(--navy); font-weight: 700; }
+  .menu-btn { display: none; }
+
+  /* Hero: the dates are the poster */
+  .hero { background: var(--navy); color: #fff; padding: 3rem 0 0; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; align-items: end; }
+  .hero .bigdate { margin-bottom: 3rem; }
+  .hero .side h1 { margin-top: 0; }
+  .hero .kicker { font-size: 1.05rem; color: #b9c3e6; margin: 0 0 .75rem; }
+  .bigdate { font-family: var(--display); font-weight: 800; line-height: .86; letter-spacing: -.03em; margin: 0; font-size: clamp(4.2rem, 12vw, 10rem); }
+  .bigdate span { display: block; }
+  .bigdate .m { color: var(--sun); }
+  .bigdate .y { -webkit-text-stroke: 2px #fff; color: transparent; }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; margin: 1.5rem 0 .5rem; max-width: 22ch; }
+  .hero .where { color: #cfd6ef; margin: 0 0 1.75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: 3rem; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: .8rem 1.3rem; border-radius: 2rem; border: 2px solid transparent; font: inherit; font-weight: 700; }
+  .btn.sun { background: var(--sun); color: var(--navy); }
+  .btn.sun:hover { background: #ffd866; }
+  .btn.outline { border-color: #fff; color: #fff; }
+  .btn.outline:hover { background: rgba(255,255,255,.1); }
+
+  .countdown { background: var(--sea); border-radius: 1.25rem 1.25rem 0 0; padding: 1.5rem 1.5rem 2rem; }
+  .countdown p { margin: 0 0 .75rem; font-weight: 600; }
+  .clock { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .clock div { background: rgba(20,32,74,.28); border-radius: .75rem; padding: .75rem .5rem; text-align: center; }
+  .clock b { display: block; font-family: var(--display); font-size: 2.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .clock span { font-size: .85rem; color: #e6f5f7; }
+  .countdown .after { margin: 1rem 0 0; font-size: .92rem; color: #e6f5f7; }
+  .countdown a { color: #fff; font-weight: 700; }
+
+  section { padding: 4rem 0; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; letter-spacing: -.02em; margin: 0 0 .75rem; }
+  .lead { color: var(--soft); max-width: 58ch; margin: 0 0 2.25rem; font-size: 1.05rem; }
+
+  /* Tracks */
+  .tracks { background: var(--sea-wash); }
+  .track-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .track-list li { background: #fff; border-radius: 1rem; padding: 1.25rem; border-top: 6px solid var(--sea); }
+  .track-list li:nth-child(2) { border-top-color: var(--sun); }
+  .track-list li:nth-child(3) { border-top-color: #e5859a; }
+  .track-list li:nth-child(4) { border-top-color: var(--navy-2); }
+  .track-list h3 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 .35rem; }
+  .track-list p { margin: 0; color: var(--soft); font-size: .95rem; }
+
+  /* Speakers */
+  .speakers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .speakers li { display: flex; flex-direction: column; }
+  .portrait { aspect-ratio: 1; border-radius: 1rem; display: grid; place-items: end start; padding: 1rem; font-family: var(--display); font-weight: 800; font-size: 3.2rem; color: rgba(20,32,74,.85); margin-bottom: .75rem; }
+  .speakers li:nth-child(4n+1) .portrait { background: var(--sun); }
+  .speakers li:nth-child(4n+2) .portrait { background: var(--sea-wash); }
+  .speakers li:nth-child(4n+3) .portrait { background: var(--blush); }
+  .speakers li:nth-child(4n+4) .portrait { background: #e4e8f6; }
+  .speakers b { font-size: 1.05rem; }
+  .speakers span { color: var(--soft); font-size: .93rem; }
+  .speakers em { font-style: normal; font-size: .85rem; font-weight: 600; color: var(--sea); margin-top: .25rem; }
+
+  /* Programme as a day strip */
+  .programme { background: var(--navy); color: #fff; }
+  .programme .lead { color: #c3cbea; }
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .day { background: var(--navy-2); border-radius: 1rem; padding: 1.25rem; }
+  .day h3 { font-family: var(--display); font-size: 1.5rem; margin: 0; }
+  .day .d { color: var(--sun); font-weight: 600; margin: 0 0 1rem; }
+  .day ol { list-style: none; margin: 0; padding: 0; }
+  .day li { display: grid; grid-template-columns: 3.4rem 1fr; gap: .5rem; padding: .6rem 0; border-top: 1px solid rgba(255,255,255,.14); font-size: .95rem; }
+  .day li time { color: #aab5dd; font-variant-numeric: tabular-nums; }
+  .programme .more { margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; color: #c3cbea; font-size: .93rem; }
+  .programme .more a { color: #fff; }
+
+  /* Registration as passes */
+  .passes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .pass { border: 2px solid var(--navy); border-radius: 1.25rem; padding: 1.5rem; position: relative; display: flex; flex-direction: column; }
+  .pass.featured { background: var(--navy); color: #fff; }
+  .pass h3 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 .25rem; }
+  .pass .who { color: var(--soft); margin: 0 0 1.25rem; font-size: .95rem; }
+  .pass.featured .who { color: #c3cbea; }
+  .price { font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; margin: 0; }
+  .price small { font-family: var(--sans); font-size: .95rem; font-weight: 500; }
+  .later { margin: .35rem 0 1.25rem; font-size: .9rem; color: var(--soft); }
+  .pass.featured .later { color: #c3cbea; }
+  .pass ul { margin: 0 0 1.5rem; padding-left: 1.1rem; font-size: .95rem; flex: 1; }
+  .pass .tag { position: absolute; top: -.8rem; right: 1.25rem; background: var(--sun); color: var(--navy); font-weight: 700; font-size: .8rem; padding: .2rem .65rem; border-radius: 1rem; }
+  .pass .btn { text-align: center; }
+  .pass .btn.dark { background: var(--navy); color: #fff; }
+  .btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+  .reg-note { margin-top: 1.5rem; color: var(--soft); font-size: .92rem; max-width: 70ch; }
+
+  /* Practical */
+  .practical { background: var(--blush); }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .cols h3 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 .5rem; }
+  .cols p { margin: 0 0 .5rem; }
+
+  /* Sponsors */
+  .logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: .75rem; }
+  .logos div { aspect-ratio: 3 / 2; border-radius: .75rem; background: #f3f5fa; display: grid; place-items: center; color: #8d95b3; font-size: .85rem; }
+  .logos div.big { grid-column: span 2; aspect-ratio: 3 / 1; background: #eef0f7; }
+
+  footer { background: var(--navy); color: #c3cbea; padding: 2.5rem 0; font-size: .93rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  footer b { color: #fff; }
+
+  @media (max-width: 960px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero .bigdate { margin-bottom: 0; }
+    .countdown { border-radius: 1.25rem 1.25rem 0 0; }
+    .track-list, .speakers { grid-template-columns: repeat(2, 1fr); }
+    .days, .passes, .cols { grid-template-columns: 1fr; }
+    .logos { grid-template-columns: repeat(3, 1fr); }
+    .pass.featured { order: -1; }
+  }
+  @media (max-width: 760px) {
+    nav.main { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy); padding: .5rem 1rem 1rem; flex-direction: column; }
+    nav.main.open { display: flex; }
+    .menu-btn { display: inline-flex; margin-left: auto; font: inherit; font-weight: 700; padding: .45rem .9rem; border-radius: 2rem; border: 2px solid #fff; background: transparent; color: #fff; }
+    .actions { padding-bottom: 2rem; }
+    section { padding: 3rem 0; }
+  }
+  @media (max-width: 480px) {
+    .track-list, .speakers { grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .portrait { font-size: 2.2rem; }
+    .clock b { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="sample-note">Sample design. Coralbay Orthopaedic Congress is fictional; names, dates and fees are placeholders.</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#ffc93c"/><path d="M8 19c3-8 9-8 12 0" fill="none" stroke="#14204a" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="9" r="2.5" fill="#14204a"/></svg>
+      Coralbay Congress 2027
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#tracks">Tracks</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#programme">Programme</a>
+      <a href="#practical">Venue</a>
+      <a class="cta" href="#register">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">The 12th Coralbay Orthopaedic Congress</p>
+        <p class="bigdate" aria-label="9 to 11 September 2027"><span>9–11</span><span class="m">Sept</span><span class="y">2027</span></p>
+      </div>
+      <div class="side">
+        <h1>Moving well for longer: orthopaedics for an ageing Asia</h1>
+        <p class="where">Marina Exhibition Hall, Singapore. Up to 12 CME points.</p>
+        <div class="actions">
+          <a class="btn sun" href="#register">Register now</a>
+          <a class="btn outline" href="#programme">See the programme</a>
+        </div>
+      <div class="countdown" aria-live="off">
+        <p>Abstract submission closes in</p>
+        <div class="clock">
+          <div><b id="cd-d">--</b><span>days</span></div>
+          <div><b id="cd-h">--</b><span>hours</span></div>
+          <div><b id="cd-m">--</b><span>minutes</span></div>
+        </div>
+        <p class="after">Deadline 30 April 2027, 23:59 Singapore time. <a href="#tracks">Submission guidelines</a></p>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="tracks" id="tracks">
+    <div class="wrap">
+      <h2>Four tracks</h2>
+      <p class="lead">Each track runs its own symposium, free paper session and hands-on workshop. Choose a track when you submit an abstract.</p>
+      <ul class="track-list">
+        <li><h3>Joints</h3><p>Hip and knee arthroplasty, revision surgery, cartilage repair</p></li>
+        <li><h3>Spine</h3><p>Degenerative spine, deformity, minimally invasive techniques</p></li>
+        <li><h3>Bone health</h3><p>Fragility fractures, osteoporosis care, falls prevention</p></li>
+        <li><h3>Sports</h3><p>Arthroscopy, ligament reconstruction, return to play</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="speakers">
+    <div class="wrap">
+      <h2>Invited speakers</h2>
+      <p class="lead">Photos, profiles and session times appear here as each speaker confirms.</p>
+      <ul class="speakers">
+        <li><div class="portrait" aria-hidden="true">AK</div><b>Prof Aiko Kimura</b><span>Fragility fracture care</span><em>Keynote, Thursday</em></li>
+        <li><div class="portrait" aria-hidden="true">RM</div><b>Dr Rahul Menon</b><span>Spinal deformity</span><em>Spine track</em></li>
+        <li><div class="portrait" aria-hidden="true">SL</div><b>Dr Sarah Low</b><span>Sports knee surgery</span><em>Sports track</em></li>
+        <li><div class="portrait" aria-hidden="true">TH</div><b>Prof Tomas Havel</b><span>Revision arthroplasty</span><em>Joints track</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="programme" id="programme">
+    <div class="wrap">
+      <h2>Three days</h2>
+      <p class="lead">The highlights of each day. The full programme opens as a printable PDF and updates the day the secretariat changes it.</p>
+      <div class="days">
+        <div class="day">
+          <h3>Thursday</h3><p class="d">9 September</p>
+          <ol>
+            <li><time>08:30</time><span>Opening and keynote</span></li>
+            <li><time>10:30</time><span>Bone health symposium</span></li>
+            <li><time>14:00</time><span>Free papers, all tracks</span></li>
+            <li><time>19:00</time><span>Welcome reception</span></li>
+          </ol>
+        </div>
+        <div class="day">
+          <h3>Friday</h3><p class="d">10 September</p>
+          <ol>
+            <li><time>08:00</time><span>Hands-on workshops</span></li>
+            <li><time>11:00</time><span>Joints and spine symposia</span></li>
+            <li><time>15:00</time><span>Posters and trainee forum</span></li>
+            <li><time>19:30</time><span>Congress dinner</span></li>
+          </ol>
+        </div>
+        <div class="day">
+          <h3>Saturday</h3><p class="d">11 September</p>
+          <ol>
+            <li><time>08:30</time><span>Sports symposium</span></li>
+            <li><time>10:30</time><span>Ethics session, 2 MME points</span></li>
+            <li><time>13:30</time><span>Best paper awards</span></li>
+            <li><time>15:00</time><span>Closing</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="more"><a href="#programme">Download the full programme (PDF)</a><span>Last updated 20 August 2027</span></div>
+    </div>
+  </section>
+
+  <section id="register">
+    <div class="wrap">
+      <h2>Registration</h2>
+      <p class="lead">Early rates until 15 July 2027. Fees in Singapore dollars and include the welcome reception, all sessions, lunches and an e-certificate.</p>
+      <div class="passes">
+        <div class="pass">
+          <h3>Trainee</h3><p class="who">Residents and medical officers</p>
+          <p class="price">S$220</p><p class="later">S$280 after 15 July</p>
+          <ul><li>All three days</li><li>One workshop of your choice</li></ul>
+          <a class="btn dark" href="#register" role="button" aria-disabled="true" tabindex="-1">Register as a trainee</a>
+        </div>
+        <div class="pass featured">
+          <span class="tag">Most chosen</span>
+          <h3>Member</h3><p class="who">Members of the society in good standing</p>
+          <p class="price">S$480</p><p class="later">S$580 after 15 July</p>
+          <ul><li>All three days</li><li>Congress dinner</li><li>One workshop of your choice</li></ul>
+          <a class="btn sun" href="#register" role="button" aria-disabled="true" tabindex="-1">Register as a member</a>
+        </div>
+        <div class="pass">
+          <h3>Non-member</h3><p class="who">Surgeons, nurses and allied health</p>
+          <p class="price">S$680</p><p class="later">S$780 after 15 July</p>
+          <ul><li>All three days</li><li>Congress dinner</li></ul>
+          <a class="btn dark" href="#register" role="button" aria-disabled="true" tabindex="-1">Register as a non-member</a>
+        </div>
+      </div>
+      <p class="reg-note">In this sample the buttons do nothing. On a live site each opens the registration form, and payment happens on the payment provider's own page, so the site never sees card numbers.</p>
+    </div>
+  </section>
+
+  <section class="practical" id="practical">
+    <div class="wrap">
+      <h2>Getting there</h2>
+      <div class="cols" style="margin-top:1.5rem">
+        <div><h3>Venue</h3><p>Marina Exhibition Hall, Level 3, Singapore.</p><p>Two minutes from Bayfront MRT, exit B.</p></div>
+        <div><h3>Hotels</h3><p>Meeting rates at three partner hotels, from S$190 a night, until 1 August 2027.</p></div>
+        <div><h3>Speakers</h3><p>Hand in slides at the preview room one hour before your session. All rooms are 16:9.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sponsors">
+    <div class="wrap">
+      <h2>With thanks to</h2>
+      <p class="lead">Sponsor logos, sized by tier, each linking to the sponsor.</p>
+      <div class="logos">
+        <div class="big">Platinum sponsor</div><div class="big">Platinum sponsor</div><div class="big">Platinum sponsor</div>
+        <div>Gold</div><div>Gold</div><div>Gold</div><div>Gold</div><div>Gold</div><div>Gold</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Congress secretariat</b><br>secretariat@example.org</div>
+    <div><b>Past congresses</b><br>2026, 2025, 2024</div>
+    <div>Sample design for demonstration only.</div>
+  </div>
+</footer>
+
+<script>
+  // Countdown to a fixed sample deadline (30 April 2027, 23:59 SGT).
+  const deadline = new Date('2027-04-30T23:59:00+08:00').getTime();
+  function tick() {
+    const ms = Math.max(0, deadline - Date.now());
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+  }
+  tick(); setInterval(tick, 30000);
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  btn.addEventListener('click', () => { const open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', open); });
+  nav.addEventListener('click', (e) => { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+  document.querySelectorAll('[aria-disabled="true"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+</script>
+</body>
+</html>
